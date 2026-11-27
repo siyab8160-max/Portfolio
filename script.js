@@ -54,6 +54,7 @@
   canvas.addEventListener('pointercancel', () => { isDragging = false; canvas.style.cursor = 'grab'; });
   let frame = 0;
   function draw() {
+    if (window.editorialSculptureEnabled) return;
     frame += reduceMotion ? 0 : .006;
     ctx.clearRect(0, 0, width, height);
     const cx = width * .51, cy = height * .5, scale = Math.min(width, height) * (.35 - scrollProgress * .055);
