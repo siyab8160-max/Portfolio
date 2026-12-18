@@ -1,101 +1,546 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#09090b" />
-  <meta name="description" content="Siya Bhardwaj — computer science student exploring software engineering, AI systems, and the space between ideas and implementation." />
-  <meta property="og:title" content="Siya Bhardwaj — Developer & Builder" />
-  <meta property="og:description" content="A personal engineering lab: projects, experiments, and a few things learned along the way." />
-  <title>Siya Bhardwaj — Developer & Builder</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/editorial.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siya Bhardwaj portfolio</title>
+<meta name="claude:search" content="A personal portfolio for a computer science student, drawn as an engineering blueprint. Visitors drag around a grid-paper canvas with rulers to find project spec sheets, hackathon wins, skills and contact details, or switch to a plain scrolling list. Each project opens a short case study. Resembles a drafting table or an infinite design canvas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Blueprint: cyanotype field, light line ink, paper spec sheets, one safety-orange accent for annotations and actions. */
+:root{color-scheme:dark;--field:#1B4A84;--void:#123562;--line:#DDE9F8;--soft:#A9C2E2;--grid:rgba(221,233,248,.09);--grid2:rgba(221,233,248,.2);--paper:#F5F8FC;--pink:#13233A;--pmut:#4B5E79;--rule:#C9D6E6;--orange:#FF6B2C;--odeep:#D9480F;--pass:#1E9E5A;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sten:"Big Shoulders Stencil Display","Arial Narrow",Impact,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--field);color:var(--line);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+body.list{overflow:auto;height:auto;background:var(--field) fixed;background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="wordmark" href="#top" aria-label="Siya Bhardwaj, home">SIYA BHARDWAJ</a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu <i></i></button>
-      <div class="nav-links" id="nav-links">
-        <a href="#feed">Feed</a><a href="#work">Work</a><a href="#about">About</a>
-        <a class="nav-contact" href="mailto:siyab8160@gmail.com">Get in touch <span>↗</span></a>
-        <a class="resume-link" href="/public/Siya_Bhardwaj_Resume.pdf" download>Resume <span>↓</span></a>
-      </div>
-    </nav>
-  </header>
 
-  <main id="top">
-    <section class="hero page-pad" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> COMPUTER SCIENCE × AI/ML × SOFTWARE ENGINEERING</p>
-        <h1 id="hero-title" class="hero-statement"><span>BUILDING</span><span>THINGS.</span><span>BREAKING</span><span>THINGS.</span><span>UNDERSTANDING</span><span class="why-line">WHY<span class="period">.</span></span></h1>
-        <div class="hero-bottom">
-          <p class="hero-bio">Curious about how things work beneath the surface. Interested in engineering intelligent systems, solving difficult problems, and building things that actually work.</p>
-          <div class="hero-actions"><a class="button button-dark" href="#work">Explore the work <span>↘</span></a><a class="text-link" href="#about">Meet Siya <span>↘</span></a></div>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="Interactive eight-part engineering sculpture. Select a category or move and drag to explore." role="group">
-        <canvas id="core-canvas"></canvas>
-        <div class="art-label label-top"><span>OBJECT 001 / CURIOSITY ENGINE</span><span>MOVE · DRAG · SELECT</span></div>
-        <div class="segment-controls" aria-label="Explore sculpture categories"></div>
-        <div class="structure-caption" aria-live="polite"><span class="caption-index">01 / 08</span><b>PROGRAMMING</b><small>SELECT A NODE TO EXPLORE</small></div>
-        <div class="art-coordinates">28°40' N&nbsp; 77°27' E</div>
-      </div>
-      <div class="hero-meta"><span>SIYA BHARDWAJ</span><span>GHAZIABAD, INDIA · CLASS OF 2029</span><a href="#feed">EXPLORE THE STRUCTURE ↓</a></div>
-    </section>
+<style>
+.bar{position:fixed;inset:0 0 auto 0;height:56px;z-index:30;display:flex;align-items:center;gap:12px;padding:0 max(16px,2vw);background:var(--void);border-bottom:1px solid var(--grid2)}
+.bar .mark{font:800 24px/1 var(--sten);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;gap:2px;margin-inline:auto;overflow-x:auto}
+.bar nav button,.seg button{background:none;border:0;color:var(--soft);padding:10px 12px;min-height:44px;border-radius:6px;white-space:nowrap}
+.bar nav button:hover,.seg button:hover{color:var(--line);background:rgba(221,233,248,.08)}
+.seg{display:flex;border:1px solid var(--grid2);border-radius:8px;padding:2px}
+.seg button{min-height:38px;padding:6px 12px}
+.seg button[aria-pressed=true]{background:var(--line);color:var(--void);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);color:var(--line);background:none}
+.btn.go{background:var(--orange);border-color:var(--orange);color:#1a0d05}
+.btn:hover{filter:brightness(1.08)}
+@media(max-width:899px){.bar nav,.seg{display:none}.bar .mark{margin-right:auto}}
+</style>
+<header class="bar">
+  <a class="mark" href="#top" id="markLink">Siya Bhardwaj</a>
+  <nav aria-label="Sections">
+    <button data-go="featured">Projects</button>
+    <button data-go="wins">Wins</button>
+    <button data-go="toolkit">Toolkit</button>
+    <button data-go="about">About</button>
+  </nav>
+  <div class="seg" role="group" aria-label="View">
+    <button id="vCanvas" aria-pressed="true">Canvas</button>
+    <button id="vList" aria-pressed="false">List</button>
+  </div>
+  <a class="btn go" href="resume.html">Resume</a>
+</header>
 
-    <section class="moments section page-pad" id="feed">
-      <div class="section-kicker"><span>02 / FIELD NOTES</span><span>FEED</span></div>
-      <div class="moments-heading"><h2 class="section-title">Beyond<br/><em>the code.</em></h2><div><h3>Some things are better<br/>shown than explained.</h3><p>A visual record of competitions, collaborations, prototypes, late-night debugging, and the people behind the projects.</p></div></div>
-      <div class="photo-layout">
-        <button class="photo-tile photo-large" data-image="qualcomm" aria-label="Qualcomm Multiverse Hackathon photo placeholder"><div class="photo-placeholder placeholder-qualcomm"><div class="placeholder-mark">Q<span>’26</span></div><span>IMAGE TO ADD</span><div class="placeholder-lines"></div></div><div class="photo-caption"><span>TOP 8 FINALIST — QUALCOMM MULTIVERSE HACKATHON</span><span>HAPTICGUIDE · ASSISTIVE TECHNOLOGY ↗</span></div></button>
-        <button class="photo-tile photo-icpc" data-image="icpc" aria-label="ICPC Amritapuri regional photo placeholder"><div class="photo-placeholder placeholder-icpc"><div class="icpc-ring">ICPC<br/><small>AMRITAPURI</small></div><span>IMAGE TO ADD</span></div><div class="photo-caption"><span>ICPC AMRITAPURI REGIONALIST</span><span>TEAM THREE POINTERS ↗</span></div></button>
-        <button class="photo-tile photo-muj" data-image="muj-hackx" aria-label="MUJ HackX photo placeholder"><div class="photo-placeholder placeholder-muj"><span class="muj-type">HACK<span>X</span></span><span>IMAGE TO ADD</span></div><div class="photo-caption"><span>TOP 10 FINALIST — MUJ HACKX 4.0</span><span>UNVEIL · BLOCKCHAIN ↗</span></div></button>
-        <button class="photo-tile photo-nsut" data-image="nsut" aria-label="NSUT Agentic AI Hackathon photo placeholder"><div class="photo-placeholder placeholder-nsut"><div class="nsut-orbit"><i></i><i></i><i></i></div><span>IMAGE TO ADD</span></div><div class="photo-caption"><span>FINALIST & PRESENTER — AGENTIC AI HACKATHON</span><span>MATERIAL ORACLE · NSUT ↗</span></div></button>
-      </div>
-      <p class="photo-note">The image slots are ready for original photographs. Add them locally to give these moments their proper place in the story.</p>
-    </section>
+<style>
+#view{position:fixed;inset:56px 0 0 0;overflow:hidden;touch-action:none;cursor:grab;background-color:var(--field)}
+#view.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;width:4300px;height:2900px;transform-origin:0 0}
+.cl{position:absolute}
+.rul{position:fixed;z-index:20;pointer-events:none;background:var(--void)}
+#rx{left:24px;top:56px;width:calc(100% - 24px);height:24px}#ry{left:0;top:80px;width:24px;height:calc(100% - 80px)}
+#rc{position:fixed;left:0;top:56px;width:24px;height:24px;background:var(--void);z-index:21}
+#tip{position:fixed;z-index:25;pointer-events:none;font:500 13px/1 var(--mono);background:var(--line);color:var(--void);padding:5px 7px;border-radius:4px;display:none}
+.dock{position:fixed;z-index:25;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center}
+.dock .pill{background:var(--line);color:var(--void);border:0;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px}
+.dock .ic{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--void);color:var(--line);font:600 20px/1 var(--mono)}
+#mini{position:fixed;z-index:25;right:18px;bottom:18px;width:190px;background:var(--void);border:1px solid var(--grid2);border-radius:8px;cursor:pointer}
+body.list #view{position:static;inset:auto;overflow:visible;touch-action:auto;cursor:auto;background:none;padding-top:56px}
+body.list #world{position:static;width:auto;height:auto;transform:none!important;display:flex;flex-direction:column;align-items:center;gap:clamp(56px,7vw,96px);padding:40px 16px 96px}
+body.list .cl{position:static;width:min(100%,1180px)!important}
+body.list .rul,body.list #rc,body.list .dock,body.list #mini,body.list #tip{display:none!important}
+@media(max-width:1100px){#mini{display:none}}
+</style>
+<div id="rc"></div><canvas id="rx" class="rul" aria-hidden="true"></canvas><canvas id="ry" class="rul" aria-hidden="true"></canvas>
+<div id="tip" aria-hidden="true"></div>
 
-    <section class="work section page-pad" id="work">
-      <div class="section-kicker"><span>03 / SELECTED BUILDS</span><span>2025—26</span></div>
-      <div class="work-heading"><h2 class="section-title">Ideas into<br/><em>working things.</em></h2><p>Five projects, different questions.<br/>All built to learn something real.</p></div>
-      <div class="projects">
-        <article class="project project-feature" data-project="screenx"><div class="project-visual visual-screen"><div class="visual-top"><span>SCREENX / LIVE TELEMETRY</span><span>SYS. 01</span></div><div class="screen-readings"><div><small>COMPONENT HEALTH</small><b>98.42<span>%</span></b></div><div><small>FORECAST WINDOW</small><b>168<span>H</span></b></div><div><small>ANOMALY FLAGS</small><b>06<span> / MODELS</span></b></div></div><svg class="telemetry" viewBox="0 0 720 170" preserveAspectRatio="none" aria-label="Illustrative telemetry trace"><defs><linearGradient id="linefade" x1="0" x2="1"><stop stop-color="#98ad9a"/><stop offset="1" stop-color="#d3e34b"/></linearGradient></defs><path d="M0 121 C22 110 29 110 44 120 S76 132 91 101 116 107 132 97 154 100 169 70 193 108 210 83 231 118 249 93 268 100 286 76 307 100 324 69 345 93 365 43 388 73 411 62 430 93 448 49 468 74 486 41 507 72 524 60 544 90 561 37 584 57 600 81 622 48 639 61 660 43 682 52 720 24" fill="none" stroke="url(#linefade)" stroke-width="2"/><path d="M0 121 C22 110 29 110 44 120 S76 132 91 101 116 107 132 97 154 100 169 70 193 108 210 83 231 118 249 93 268 100 286 76 307 100 324 69 345 93 365 43 388 73 411 62 430 93 448 49 468 74 486 41 507 72 524 60 544 90 561 37 584 57 600 81 622 48 639 61 660 43 682 52 720 24 L720 170 L0 170Z" fill="url(#linefade)" opacity=".08"/></svg><div class="chart-axis"><span>00:00</span><span>24:00</span><span>48:00</span><span>72:00</span><span>168H FORECAST →</span></div><div class="scan-line"></div></div><div class="project-info"><div class="project-num">01 <span>SIH 2026 · ISRO PS 26170</span></div><div class="project-title-row"><div><h3>SCREENX</h3><p>Component Screening & Prognostics Workstation</p></div><button class="arrow-button project-open" aria-label="More about SCREENX">↗</button></div><p class="project-desc">A workstation for finding anomalies in component burn-in telemetry and forecasting degradation before it becomes a failure.</p><div class="project-facts"><span>11 REST ENDPOINTS</span><span>6 DETECTION METHODS</span><span>330+ AUTOMATED TESTS</span></div><div class="project-tags"><span>Python</span><span>NumPy</span><span>Pandas</span><span>Docker</span><span>REST APIs</span></div><button class="detail-link project-open">Explore the system <span>↗</span></button></div></article>
-        <article class="project" data-project="oracle"><div class="project-visual visual-oracle"><div class="oracle-stamp">REASONING<br/>ENGINE / 02</div><svg viewBox="0 0 500 310" aria-hidden="true"><g stroke="#8da090" stroke-width="1" opacity=".6"><path d="M110 155 200 82 299 120 385 64M110 155 196 224 299 120 351 230M200 82 265 36 385 64M196 224 265 278 351 230 385 64"/></g><g fill="#f4f2ec" stroke="#171717" stroke-width="2"><circle cx="110" cy="155" r="26"/><circle cx="200" cy="82" r="17"/><circle cx="299" cy="120" r="29"/><circle cx="385" cy="64" r="15"/><circle cx="196" cy="224" r="20"/><circle cx="351" cy="230" r="18"/></g><circle cx="299" cy="120" r="8" fill="#d3e34b"/><circle cx="265" cy="36" r="7" fill="#1e4be8"/><circle cx="265" cy="278" r="7" fill="#1e4be8"/><text x="87" y="159" font-size="8">SPEC</text><text x="270" y="124" font-size="8">VERIFY</text></svg><div class="oracle-caption">PROPOSER → SKEPTIC → EVIDENCE</div></div><div class="project-info"><div class="project-num">02 <span>FINALIST · NSUT AGENTIC AI</span></div><div class="project-title-row"><h3>Material Oracle</h3><button class="arrow-button project-open" data-project="oracle" aria-label="More about Material Oracle">↗</button></div><p class="project-desc">Transforms engineering specifications into defensible research paths through an iterative Proposer–Skeptic system.</p><div class="project-facts"><span>EVIDENCE LEDGER</span><span>VALIDATION LAYER</span><span>ITERATIVE AGENTS</span></div><div class="project-tags"><span>Python</span><span>Multi-agent systems</span><span>LLM architecture</span></div><a class="detail-link" href="https://github.com/siyab8160-max/Material-Oracle" target="_blank" rel="noreferrer">View repository <span>↗</span></a></div></article>
-        <article class="project" data-project="haptic"><div class="project-visual visual-haptic"><div class="haptic-label">FIELD TEST / 03</div><div class="camera-frame"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><div class="detected-box"><i>PERSON · 0.94</i></div><div class="walkway"><div></div></div><span class="scanline"></span></div><div class="signal-path"><span>YOLOv8</span><i></i><span>BLE</span><i></i><span>HAPTIC</span></div><div class="wrist-device"><span></span><span></span></div></div><div class="project-info"><div class="project-num">03 <span>TEAM PROJECT · TOP 8 FINALIST</span></div><div class="project-title-row"><h3>HapticGuide</h3><button class="arrow-button project-open" data-project="haptic" aria-label="More about HapticGuide">↗</button></div><p class="project-desc">A wearable navigation aid for visually impaired users. My focus: Arduino firmware, BLE communication, and hardware integration.</p><div class="project-facts"><span>LIVE OBSTACLE DETECTION</span><span>ARDUINO UNO Q</span><span>WRIST VIBRATION FEEDBACK</span></div><div class="project-tags"><span>Python</span><span>YOLOv8</span><span>Arduino</span><span>BLE</span></div><a class="detail-link" href="https://www.linkedin.com/in/siya-bhardwaj-312726374/" target="_blank" rel="noreferrer">Qualcomm Multiverse Hackathon <span>↗</span></a></div></article>
-        <article class="project" data-project="student"><div class="project-visual visual-student"><div class="api-window"><div class="window-bar"><i></i><i></i><i></i><span>API / STUDENTS</span></div><div class="api-row"><b>GET</b><span>/api/students</span><i>200</i></div><div class="api-row"><b class="put">POST</b><span>/api/students/new</span><i>201</i></div><div class="api-row"><b class="patch">PATCH</b><span>/api/students/:id</span><i>200</i></div><div class="api-row"><b class="del">DELETE</b><span>/api/students/:id</span><i>204</i></div><div class="db-cylinder"><span>MongoDB</span></div></div><div class="architecture-label">ROUTES → CONTROLLERS → MODELS</div></div><div class="project-info"><div class="project-num">04 <span>BACKEND APPLICATION</span></div><div class="project-title-row"><h3>Student Management System</h3><button class="arrow-button project-open" data-project="student" aria-label="More about Student Management System">↗</button></div><p class="project-desc">A REST API for student records with modular MVC structure, Mongoose schemas, and complete CRUD operations.</p><div class="project-tags"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Mongoose</span></div><a class="detail-link" href="https://github.com/siyab8160-max/Student_Management_System" target="_blank" rel="noreferrer">View repository <span>↗</span></a></div></article>
-        <article class="project project-wide" data-project="fintech"><div class="project-visual visual-fintech"><div class="shield">⌑</div><div class="transaction-line"><span>UPI REQUEST</span><i></i><span>VOICE CHECK</span><i></i><span>SAFE / ?</span></div><div class="fintech-state"><span class="pulse-dot"></span> UNDER DEVELOPMENT</div></div><div class="project-info"><div class="project-num">05 <span>IN PROGRESS · TEAM PROJECT</span></div><div class="project-title-row"><h3>Anti-scam fintech platform</h3><button class="arrow-button project-open" data-project="fintech" aria-label="More about anti-scam fintech platform">↗</button><span class="progress-tag">IN PROGRESS</span></div><p class="project-desc">An AI-assisted financial safety concept for secure UPI transactions, with fraud detection, voice verification, and a financial literacy assistant planned.</p><div class="project-tags"><span>Fraud detection</span><span>Voice verification</span><span>Financial literacy</span></div></div></article>
-      </div>
-      <p class="project-footnote">Repository links reflect public projects that could be matched with confidence. <a href="https://github.com/siyab8160-max" target="_blank" rel="noreferrer">Browse all code ↗</a></p>
-    </section>
+<main id="view">
+<div id="world">
 
-    <section class="intro section page-pad" id="about">
-      <div class="section-kicker"><span>04 / A SHORT INTRODUCTION</span><span>ABOUT</span></div>
-      <div class="intro-grid">
-        <h2 class="section-title">A little about<br/><em>how I think.</em></h2>
-        <div class="intro-copy"><div class="bio-switch" role="group" aria-label="Choose how much biography to read"><button class="bio-mode is-active" type="button" data-bio="quick" aria-pressed="true">QUICK READ</button><button class="bio-mode" type="button" data-bio="full" aria-pressed="false">I'M ALL EARS</button></div><div class="bio-copy" aria-live="polite"><div class="bio-version" data-bio-version="quick"><p class="large-copy">I’m Siya, a computer science student interested in how technology works beneath the surface.</p><p>I study AI & Machine Learning at Mirai School of Technology. I like strong fundamentals, difficult problems, and turning experiments into working software.</p></div><div class="bio-version" data-bio-version="full" hidden><p class="large-copy">I’m Siya. I like getting curious about a problem, understanding what’s happening underneath, then making something useful out of it.</p><p>I'm studying B.Tech in Artificial Intelligence & Machine Learning at Mirai School of Technology. Programming fundamentals and competitive programming keep me honest about how I reason. Backend development and software engineering teach me to turn that reasoning into systems people can use.</p><p>I also enjoy exploring AI systems, multi-agent experiments, and projects that stretch what I know. Hackathons are a fast way to test ideas alongside other people, and every build gives me another question to follow.</p></div></div><div class="currently"><span class="live-dot"></span><span>CURRENTLY EXPLORING</span><b>SOFTWARE ENGINEERING × AI</b></div></div>
-      </div>
-      <div class="note-strip"><span>BASED IN</span><span>GHAZIABAD, UTTAR PRADESH</span><span>STUDYING</span><span>B.TECH · AI & MACHINE LEARNING</span><span>AT</span><span>MIRAI SCHOOL OF TECHNOLOGY</span></div>
-    </section>
+<style>
+.hero{width:780px}
+.name{font:800 clamp(64px,9vw,132px)/.86 var(--sten);letter-spacing:.01em;text-transform:uppercase}
+.dim{position:relative;display:flex;align-items:center;gap:10px;color:var(--orange);font:500 14px/1.3 var(--mono);margin:18px 0 26px}
+.dim::before,.dim::after{content:"";flex:1;height:0;border-top:1.5px solid var(--orange)}
+.dim span{color:var(--line);font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:15px;white-space:nowrap}
+.dim i{position:absolute;top:50%;width:1.5px;height:18px;background:var(--orange);transform:translateY(-50%)}
+.dim i:first-child{left:0}.dim i:last-of-type{right:0}
+.hero h1{font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.08;max-width:17ch}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.proof div{padding:14px 14px 14px 0}.proof div+div{padding-left:14px;border-left:1px solid var(--grid2)}
+.proof b{display:block;font:600 30px/1.1 var(--mono);color:var(--line)}
+.proof span{font-size:14px;color:var(--soft);line-height:1.35;display:block;margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.tblock{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);font-size:14px}
+.tblock div{padding:8px 10px;border-right:1px solid var(--grid2)}.tblock div:last-child{border-right:0}
+.tblock small{display:block;color:var(--soft);font-size:13px}
+.tblock strong{font-weight:600}
+@media(max-width:720px){.proof{grid-template-columns:1fr 1fr}.proof div:nth-child(3){padding-left:0;border-left:0}.proof div:nth-child(n+3){border-top:1px solid var(--grid2)}.tblock{grid-template-columns:1fr 1fr}.tblock div:nth-child(2){border-right:0}.tblock div:nth-child(n+3){border-top:1px solid var(--grid2);grid-column:1/-1}.dim span{white-space:normal;text-align:center}}
+</style>
+<section class="cl hero" id="top" data-x="1760" data-y="1060" data-w="780" aria-labelledby="hname">
+  <p class="name" id="hname">Siya<br>Bhardwaj</p>
+  <div class="dim"><i></i><span>B.Tech AI &amp; ML, Mirai School of Technology, 2025–2029</span><i></i></div>
+  <h1>I build AI and backend systems you can verify.</h1>
+  <div class="proof">
+    <div><b>ICPC</b><span>Amritapuri Regionalist, 2026</span></div>
+    <div><b>Top 8</b><span>of ~60 teams, Qualcomm Snapdragon Multiverse</span></div>
+    <div><b>10.00</b><span>Mirai SGPA, semesters 1 and 2</span></div>
+    <div><b>200+</b><span>LeetCode problems solved</span></div>
+  </div>
+  <div class="acts">
+    <button class="btn go" data-go="featured">See projects</button>
+    <a class="btn" href="resume.html">View resume</a>
+    <a class="btn" href="mailto:siyab8160@gmail.com">siyab8160@gmail.com</a>
+  </div>
+  <div class="tblock" aria-label="Title block">
+    <div><small>Looking for</small><strong>Software and AI/ML internships</strong></div>
+    <div><small>Based in</small><strong>Delhi NCR, India</strong></div>
+    <div><small>Builds</small><strong>11 public projects</strong></div>
+  </div>
+</section>
 
-    <section class="proof section page-pad" id="journey"><div class="section-kicker"><span>04 / PROGRESS, IN CONTEXT</span><span>JOURNEY</span></div><div class="proof-grid"><div class="proof-main"><p class="eyebrow">COMPETITIVE PROGRAMMING</p><div class="solved">180<span>+</span></div><h3>problems solved</h3><p>I enjoy competitive programming because it forces me to think under constraints, reason about complexity, and develop better problem-solving habits.</p><div class="platforms"><span>LEETCODE</span><span>CODEFORCES</span><span>CODECHEF</span></div></div><div class="achievement-list"><div class="achievement"><span>01</span><div><h3>ICPC Amritapuri</h3><p>Regionalist · Qualified for the regional round</p></div><b>↗</b></div><div class="achievement"><span>02</span><div><h3>Qualcomm Multiverse</h3><p>Top 8 Finalist · HapticGuide</p></div><b>↗</b></div><div class="achievement"><span>03</span><div><h3>MUJ HackX 4.0</h3><p>Top 10 Finalist · Unveil</p></div><b>↗</b></div><div class="achievement"><span>04</span><div><h3>Agentic AI Hackathon</h3><p>Finalist & Presenter · NSUT</p></div><b>↗</b></div><div class="achievement"><span>05</span><div><h3>Academic Excellence</h3><p>10.00 SGPA · Semester 1 and 2</p></div><b>↗</b></div></div></div></section>
+<style>
+.ch{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+.ch h2{font:800 clamp(40px,5vw,60px)/1 var(--sten);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.ch .dim{flex:1;margin:0}
+.ch p{color:var(--soft)}
+.sheet{background:var(--paper);color:var(--pink);border-radius:3px;box-shadow:7px 8px 0 rgba(8,24,48,.38);position:relative}
+.sheet::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--orange);box-shadow:0 2px 0 var(--odeep)}
+.sheet a{color:var(--pink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
+.sheet a:hover{color:var(--odeep)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tags li{font-size:13px;padding:3px 8px;border:1px solid var(--rule);border-radius:4px;color:var(--pmut)}
+body:not(.list) .tilt-a{transform:rotate(-.8deg)}body:not(.list) .tilt-b{transform:rotate(.7deg)}body:not(.list) .tilt-c{transform:rotate(-.35deg)}
+</style>
 
-    <section class="journey section page-pad" id="milestones"><div class="section-kicker"><span>05 / THE MILESTONES</span><span>LEARN · BUILD · REPEAT</span></div><div class="work-heading"><h2 class="section-title">A few points<br/><em>along the way.</em></h2><p>Small markers in a much longer learning journey.</p></div><div class="journey-list"><article class="journey-item"><span>2026</span><h3>ICPC AMRITAPURI REGIONALIST</h3><p>Team Three Pointers · Qualified for the regional round</p></article><article class="journey-item"><span>2026</span><h3>QUALCOMM MULTIVERSE · TOP 8</h3><p>HapticGuide · Team project · Assistive technology</p></article><article class="journey-item"><span>2026</span><h3>MUJ HACKX 4.0 · TOP 10</h3><p>Unveil · Decentralized blockchain project</p></article><article class="journey-item"><span>2026</span><h3>NSUT AGENTIC AI HACKATHON</h3><p>Material Oracle · Finalist & Presenter</p></article><article class="journey-item"><span>2025—26</span><h3>MIRAI SCHOOL OF TECHNOLOGY</h3><p>10.00 SGPA · Semesters 1 and 2</p></article></div></section>
+<style>
+.feat{width:1400px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 36px;align-items:start}
+.spec{padding:26px 26px 22px}
+.spec .shot{margin:-26px -26px 20px;aspect-ratio:16/8.5;overflow:hidden;background:#0f2b52;border-radius:3px 3px 0 0;position:relative}
+.spec .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--soft);font-size:14px;background:repeating-linear-gradient(45deg,#16396a 0 10px,#183f74 10px 20px)}
+.spec .ctx{font-size:14px;color:var(--pmut)}
+.spec h3{font-size:26px;line-height:1.1;font-weight:700;margin:4px 0 8px}
+.spec .one{font-size:17px;line-height:1.45}
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0;border-top:1.5px solid var(--pink);border-bottom:1px solid var(--rule)}
+.ro div{padding:10px 10px 10px 0}.ro div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.ro b{display:block;font:600 24px/1.1 var(--mono)}
+.ro b.ok{color:var(--pass)}
+.ro span{display:block;font-size:13px;color:var(--pmut);line-height:1.3;margin-top:3px}
+.spec .part{font-size:15px;margin-bottom:14px}.spec .part strong{font-weight:600}
+.spec .foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.spec .foot a{font-weight:600;font-size:15px}
+.spec .foot .read{margin-left:auto;background:var(--pink);color:var(--paper);border:0;border-radius:6px;padding:10px 14px;min-height:44px;font-weight:600}
+.spec .foot .read:hover{background:var(--odeep)}
+.wip{margin-top:34px;display:flex;gap:14px;align-items:baseline;color:var(--soft);border-top:1.5px dashed var(--grid2);padding-top:14px}
+.wip strong{color:var(--line);font-weight:600}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ch h2{white-space:normal}.spec{padding:20px 18px}.spec .shot{margin:-20px -18px 18px}.ro b{font-size:20px}.ch{flex-wrap:wrap}.ch .dim{flex-basis:100%}}
+</style>
+<section class="cl feat" id="featured" data-x="2860" data-y="300" data-w="1400" aria-labelledby="hfeat">
+  <div class="ch"><h2 id="hfeat">Featured builds</h2><div class="dim"><i></i><span>5 projects, newest first</span><i></i></div></div>
+  <div class="fgrid" id="fgrid"></div>
+  <p class="wip"><strong>Building now</strong> An anti-scam platform for UPI payments with my team: fraud detection, voice-based transaction checks and a money-literacy assistant.</p>
+</section>
 
-    <section class="skills section page-pad" id="skills"><div class="section-kicker"><span>06 / TOOLS IN THE BELT</span><span>TECHNICAL SKILLS</span></div><div class="skills-head"><h2 class="section-title">Things I’m<br/><em>learning by doing.</em></h2><p>A growing toolkit. Strong foundations, wide curiosity, no arbitrary progress bars.</p></div><div class="skill-groups"><div class="skill-group"><span>01 / LANGUAGES</span><p>C++ <i>·</i> Java <i>·</i> Python <i>·</i> JavaScript <i>·</i> C (basics)</p></div><div class="skill-group"><span>02 / DATA STRUCTURES & ALGORITHMS</span><p>Arrays <i>·</i> Strings <i>·</i> Linked lists <i>·</i> Stacks <i>·</i> Queues <i>·</i> Recursion <i>·</i> Backtracking <i>·</i> Sliding window <i>·</i> Complexity</p></div><div class="skill-group"><span>03 / BACKEND</span><p>Node.js <i>·</i> Express.js <i>·</i> REST API design <i>·</i> CRUD <i>·</i> MVC architecture</p></div><div class="skill-group"><span>04 / DATABASES</span><p>MongoDB <i>·</i> Mongoose ODM</p></div><div class="skill-group"><span>05 / FRONTEND</span><p>HTML5 <i>·</i> CSS3 <i>·</i> JavaScript <i>·</i> HTML Canvas</p></div><div class="skill-group"><span>06 / TOOLS & PRACTICE</span><p>Git <i>·</i> GitHub <i>·</i> Postman <i>·</i> Docker <i>·</i> OOP <i>·</i> Debugging <i>·</i> Testing <i>·</i> Code optimization</p></div></div></section>
+<style>
+.more{width:1180px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.mini{padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.mini h3{font-size:19px;font-weight:700;line-height:1.2}
+.mini p{font-size:15px;line-height:1.45;flex:1}
+.mini .lk{display:flex;gap:16px;font-weight:600;font-size:15px}
+@media(max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cl more" id="more" data-x="300" data-y="260" data-w="1180" aria-labelledby="hmore">
+  <div class="ch"><h2 id="hmore">More builds</h2><div class="dim"><i></i><span>6 smaller projects</span><i></i></div></div>
+  <div class="mgrid" id="mgrid"></div>
+</section>
 
-    <section class="education section page-pad"><div class="section-kicker"><span>07 / LEARNING, ON PURPOSE</span><span>EDUCATION</span></div><div class="education-grid"><h2 class="section-title">The long<br/><em>game.</em></h2><div class="edu-timeline"><article><span class="edu-date">2025 — 2029</span><h3>Mirai School of Technology <small>(AKTU)</small></h3><p>B.Tech · Artificial Intelligence & Machine Learning</p><div class="sgpa"><span>SEM 01 <b>10.00</b></span><span>SEM 02 <b>10.00</b></span></div><small>Data Structures & Algorithms · Object-Oriented Programming</small></article><article><span class="edu-date">PREVIOUS EDUCATION</span><h3>St. Paul's Academy</h3><p>ISC Class XII <b>95.75%</b> <span>·</span> ICSE Class X <b>97.40%</b></p></article><div class="cert-note"><span>ALSO LEARNING</span><p>MongoDB CRUD Operations <small>· coursework certificate</small></p><small>Certificate verification link not publicly available.</small></div></div></div></section>
+<style>
+.wins{width:1300px}
+.wrow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:start}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.print{background:var(--paper);padding:10px 10px 12px;color:var(--pink);box-shadow:7px 8px 0 rgba(8,24,48,.38)}
+.print:first-child{grid-column:1/-1}
+.print .fr{position:relative;aspect-ratio:3/2;overflow:hidden;background:#0f2b52}
+.print:first-child .fr{aspect-ratio:16/10}.print figcaption{font-size:13px}
+.print img{width:100%;height:100%;object-fit:cover;display:block}
+.print figcaption{font-size:14px;margin-top:9px;line-height:1.35}
+body:not(.list) .print:nth-child(2){transform:rotate(-1.4deg)}body:not(.list) .print:nth-child(3){transform:rotate(.8deg)}body:not(.list) .print:nth-child(4){transform:rotate(1.5deg)}
+@media(max-width:560px){.prints{grid-template-columns:repeat(2,minmax(0,1fr))}.print:last-child{grid-column:1/-1}}
+.wl{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.wl li{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--grid2)}
+.wl b{font:600 24px/1.15 var(--mono);color:var(--orange)}
+.wl strong{display:block;font-weight:600;font-size:17px}
+.wl span{color:var(--soft);font-size:15px}
+@media(max-width:900px){.wrow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.wl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="cl wins" id="wins" data-x="1480" data-y="1980" data-w="1300" aria-labelledby="hwins">
+  <div class="ch"><h2 id="hwins">Wins</h2><div class="dim"><i></i><span>Contests, hackathons and grades</span><i></i></div></div>
+  <div class="wrow">
+    <div class="prints" id="prints"></div>
+    <ol class="wl" id="wl"></ol>
+  </div>
+</section>
 
-    <section class="contact section page-pad" id="contact"><div class="section-kicker"><span>08 / THE NEXT THING</span><span>CONTACT</span></div><div class="contact-main"><p class="eyebrow"><span class="live-dot"></span> OPEN TO INTERESTING IDEAS</p><h2>Let's build something<br/><em>interesting.</em></h2><p class="contact-copy">Always curious about new ideas, challenging problems, and people who enjoy making things happen.</p><div class="contact-actions"><a class="button button-dark" href="mailto:siyab8160@gmail.com">Let's connect <span>↗</span></a><a class="button button-outline" href="/public/Siya_Bhardwaj_Resume.pdf" download>Download resume <span>↓</span></a></div><div class="contact-links"><a href="mailto:siyab8160@gmail.com">SIYAB8160@GMAIL.COM <span>↗</span></a><a href="https://www.linkedin.com/in/siya-bhardwaj-312726374/" target="_blank" rel="noreferrer">LINKEDIN <span>↗</span></a><a href="https://github.com/siyab8160-max" target="_blank" rel="noreferrer">GITHUB <span>↗</span></a></div><div class="contact-marquee" aria-hidden="true"><span>SIYAB8160@GMAIL.COM <b>✳</b> OPEN TO IDEAS <b>✳</b> SIYAB8160@GMAIL.COM <b>✳</b> OPEN TO IDEAS <b>✳</b> SIYAB8160@GMAIL.COM <b>✳</b> OPEN TO IDEAS <b>✳</b> </span></div></div><div class="contact-art" aria-hidden="true"><div class="contact-orbit orbit-a"></div><div class="contact-orbit orbit-b"></div><div class="contact-core"></div><span>END / BEGIN</span></div></section>
-  </main>
-  <footer><a class="wordmark" href="#top">SIYA BHARDWAJ</a><span>MADE WITH CURIOSITY BY SIYA BHARDWAJ.</span><span>© 2026</span><a href="#top">BACK TO TOP ↑</a></footer>
-  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Achievement photographs" hidden><button class="lightbox-close" aria-label="Close photograph viewer">×</button><button class="lightbox-prev" aria-label="Previous photograph">←</button><div class="lightbox-content"></div><button class="lightbox-next" aria-label="Next photograph">→</button><div class="lightbox-caption"></div></div>
-  <div class="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" hidden><button class="project-dialog-close" aria-label="Close project details">×</button><p class="eyebrow" id="dialog-eyebrow"></p><h2 id="project-dialog-title"></h2><p id="dialog-story"></p><div class="dialog-facts" id="dialog-facts"></div><div class="project-tags" id="dialog-tags"></div><p class="dialog-footnote" id="dialog-footnote"></p></div>
-  <script src="/script.js" defer></script>
-  <script src="/sculpture.js" defer></script>
+<style>
+.tool{width:1080px}
+.trow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.sk{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.sk li{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--grid2)}
+.sk strong{font-weight:600}
+.sk span{color:var(--soft)}
+.cp{padding:22px}
+.cp h3{font-size:20px;font-weight:700;margin-bottom:4px}
+.cp>p{font-size:15px;color:var(--pmut);margin-bottom:12px}
+.cp ul{list-style:none;margin:0;padding:0}
+.cp li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--rule);font-size:15px}
+.cp li span{font-family:var(--mono);font-size:14px;color:var(--pmut);overflow-wrap:anywhere;text-align:right}
+@media(max-width:900px){.trow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sk li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="cl tool" id="toolkit" data-x="300" data-y="1460" data-w="1080" aria-labelledby="htool">
+  <div class="ch"><h2 id="htool">Toolkit</h2><div class="dim"><i></i><span>Languages, concepts and tools</span><i></i></div></div>
+  <div class="trow">
+    <ul class="sk" id="sk"></ul>
+    <div class="sheet cp tilt-b">
+      <h3>Competitive programming</h3>
+      <p>Weekly timed contests, plus ICPC with team Three Pointers.</p>
+      <ul>
+        <li><a href="https://leetcode.com/u/J3U7puwNUk/" target="_blank" rel="noopener">LeetCode</a><span>200+ solved</span></li>
+        <li><a href="https://codeforces.com/profile/siyab8160" target="_blank" rel="noopener">Codeforces</a><span>siyab8160</span></li>
+        <li><a href="https://www.codechef.com/users/clean_wolf_57" target="_blank" rel="noopener">CodeChef</a><span>clean_wolf_57</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{width:860px}
+.about .bio{font-size:clamp(19px,2vw,22px);line-height:1.5;max-width:44ch;margin-bottom:28px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+.ed{padding:22px}
+.ed h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.ed dl{margin:0}
+.ed dt{font-weight:600;margin-top:12px}.ed dt:first-child{margin-top:0}
+.ed dd{margin:2px 0 0;font-size:15px;color:var(--pmut)}
+.ct{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.ct li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--grid2)}
+.ct li span{color:var(--soft)}
+.ct a{font-weight:600;overflow-wrap:anywhere;text-decoration-color:var(--orange);text-underline-offset:3px}
+@media(max-width:760px){.arow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cl about" id="about" data-x="1720" data-y="160" data-w="860" aria-labelledby="habout">
+  <div class="ch"><h2 id="habout">About</h2><div class="dim"><i></i><span>Education and contact</span><i></i></div></div>
+  <p class="bio">I'm a second-year AI &amp; ML student. I'm drawn to problems where it isn't enough for something to work once: you have to show it works, with tests, citations or an audit trail. Most of my projects came out of hackathons with the same small team, and I do competitive programming on the side.</p>
+  <div class="arow">
+    <div class="sheet ed tilt-a">
+      <h3>Education</h3>
+      <dl>
+        <dt>Mirai School of Technology (AKTU)</dt><dd>B.Tech, Artificial Intelligence &amp; Machine Learning, 2025–2029. Mirai SGPA 10.00 in semesters 1 and 2. AKTU SGPA 9.23 in semester 1 and 8.91 in semester 2.</dd>
+        <dt>St. Paul's Academy</dt><dd>ISC (Class XII) 95.75%. ICSE (Class X) 97.40%.</dd>
+        <dt>Certification</dt><dd>MongoDB CRUD Operations, MongoDB, June 2026. <a href="https://learn.mongodb.com/c/Iz0WRMVcQtyw_FQOCTqqPA" target="_blank" rel="noopener">Verify</a></dd>
+      </dl>
+    </div>
+    <ul class="ct">
+      <li><span>Email</span><a href="mailto:siyab8160@gmail.com">siyab8160@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/siya-bhardwaj-312726374" target="_blank" rel="noopener">siya-bhardwaj-312726374</a></li>
+      <li><span>GitHub</span><a href="https://github.com/siyab8160-max" target="_blank" rel="noopener">siyab8160-max</a></li>
+      <li><span>Resume</span><a href="resume.html">View or download</a></li>
+    </ul>
+  </div>
+</section>
+
+</div>
+</main>
+
+<div class="dock" id="dock">
+  <button class="ic" id="zOut" aria-label="Zoom out">−</button>
+  <button class="pill" id="home">Back to start</button>
+  <button class="ic" id="zIn" aria-label="Zoom in">+</button>
+</div>
+<svg id="mini" aria-label="Map of the canvas. Click to jump." role="img"></svg>
+
+<style>
+#scrim{position:fixed;inset:0;z-index:40;background:rgba(10,26,50,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+#scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--paper);color:var(--pink);overflow:auto;transform:translateX(102%);transition:transform .28s ease;box-shadow:-10px 0 0 rgba(8,24,48,.3)}
+#drawer.on{transform:none}
+#drawer .in{padding:28px clamp(18px,4vw,40px) 48px}
+#drawer .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pink);background:var(--paper);color:var(--pink);font-size:22px;line-height:1}
+#drawer .ctx{color:var(--pmut);font-size:15px}
+#drawer h2{font:800 46px/1 var(--sten);text-transform:uppercase;margin:6px 0 14px}
+#drawer h3{font-size:18px;font-weight:700;margin:28px 0 8px}
+#drawer p,#drawer li{font-size:16px;line-height:1.6}
+#drawer ul{padding-left:1.2em;margin:0}
+#drawer .shot{margin:18px 0 0;border-radius:4px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#0f2b52}
+#drawer .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.steps{list-style:none;padding:0!important;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;counter-reset:s}
+.steps li{counter-increment:s;flex:1 1 140px;border:1.5px solid var(--pink);border-radius:6px;padding:10px 12px;font-size:15px!important;line-height:1.35!important;position:relative;background:#fff}
+.steps li::before{content:counter(s);display:block;font:600 13px/1 var(--mono);color:var(--odeep);margin-bottom:6px}
+#drawer .lesson{margin-top:24px;padding:16px 18px;border-left:4px solid var(--orange);background:#fff;font-style:italic}
+#drawer .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+#drawer .links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:6px;border:1.5px solid var(--pink);color:var(--pink);font-weight:600;text-decoration:none}
+#drawer .links a:first-child{background:var(--orange);border-color:var(--orange);color:#1a0d05}
+</style>
+<div id="scrim"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true"><div class="in" id="dIn"></div></aside>
+
+<script>
+{
+const P = [
+ {id:"screenx", name:"SCREENX", tilt:"tilt-a",
+  ctx:"Smart India Hackathon 2026, ISRO problem 26170",
+  one:"Screens spacecraft power-MOSFET burn-in data for failing parts and forecasts each part's degradation 168 hours ahead.",
+  ro:[["439/439","verification tests passing",1],["~80%","better than a linear baseline",0],["11","REST endpoints, no framework",0]],
+  part:"SIH team project. My part: the Python backend and its automated test suite.",
+  team:"Built as a team for Smart India Hackathon 2026. I worked on the Python backend and REST API, and wrote automated tests for the detectors, the API and the model.",
+  stack:["Python","NumPy","Pandas","REST APIs","Docker","Render"],
+  links:[["Live demo","https://screenx-stmu.onrender.com/"],["Demo video","https://youtu.be/cEKgM_9rbWA"],["Benchmark notebook","https://colab.research.google.com/drive/1hg_cDXeVBwwVIg1Ls-MKfIhFKuMUfBgC?usp=sharing"],["Code","https://github.com/siyab8160-max/SCREENX"]],
+  problem:"Before a space-grade power MOSFET flies, it spends 168 hours in burn-in at 150 °C under 80 V bias (MIL-STD-750 HTRB). Quality engineers have to spot which parts are drifting toward failure from that telemetry, one component at a time.",
+  built:"A Python backend with 11 REST endpoints, written on the standard library's http.server with no web framework. Six anomaly detectors screen the burn-in telemetry, and a forecast model projects each component's degradation 168 hours ahead. Every run produces a Certificate of Conformance and a SHA-256 audit trail.",
+  steps:["Burn-in telemetry comes in","Six anomaly detectors screen each part","Model forecasts 168-hour degradation","Certificate of Conformance and SHA-256 audit trail"],
+  results:["439 of 439 verification tests passing","Forecast beats a linear baseline by about 80% on 500 unseen components","Containerised with Docker and Docker Compose, deployed on Render"]},
+ {id:"oracle", name:"Material Oracle", tilt:"tilt-b", shot:"assets/oracle.jpg", shotAlt:"Material Oracle dashboard showing candidate materials and agent reviews",
+  ctx:"Finalist and presenter, Agentic AI Hackathon, NSUT",
+  one:"Turns an engineering requirement into candidate materials, then has a Skeptic agent try to reject each one before it's recommended.",
+  ro:[["5","agents in the research loop",0],["Finalist","NSUT Agentic AI Hackathon",0],["4","person team",0]],
+  part:"My part: system integration and the frontend.",
+  stack:["Python","FastAPI","LangGraph","Pydantic","React","Vite","Pytest"],
+  links:[["Code","https://github.com/siyab8160-max/Material-Oracle"]],
+  problem:"Choosing a material for an extreme environment (say, survive 1600 °C, resist oxidation, cost under $20/kg and use no rare earths) is a research loop. A single LLM answer mixes measured values, database facts and guesses, with no way to tell which is which.",
+  built:"A multi-agent research system. Agents turn requirements into candidates, check the physics and attach evidence to every property. Then a Skeptic agent tries to reject each candidate. Rejected ones go back for refinement, and every recommendation shows where each value came from and how far to trust it.",
+  steps:["Requirements agent","Discovery agent","Physics agent","Evidence agent","Skeptic agent","Refine, or reach consensus"],
+  results:["Finalist and presenter at the Agentic AI Hackathon, NSUT","An evidence ledger and validation layer keep hallucinated values out of recommendations"],
+  team:"Built with Jiya Kaushik (Discovery agent), Tanish Gupta (Physics agent) and Akshita Saxena (Skeptic agent). I handled system integration, bringing the agents together into one working system, and the frontend dashboard shown above."},
+ {id:"unveil", name:"UNVEIL", tilt:"tilt-c",
+  ctx:"Top 10, MUJ HackX 4.0. Also built for the Blockchain for Social Good track",
+  one:"Ethical-sourcing certificates for farm supply chains, enforced by smart contracts so certified produce can't be oversold.",
+  ro:[["144/144","tests passing",1],["5","anomaly detection rules",0],["Top 10","MUJ HackX 4.0",0]],
+  part:"Group project. My part: I wrote the code.",
+  stack:["Solidity","OpenZeppelin","Ethereum Sepolia","React 19","Prisma","PostgreSQL"],
+  links:[["Code","https://github.com/siyab8160-max/UNVEIL"]],
+  problem:"Certified farms might harvest 10,000 kg of certified produce, while traders downstream sell 50,000 kg under the same certificate. Paper records can't catch that overselling.",
+  built:"Smart contracts on Ethereum Sepolia let a certificate's capacity be used exactly once, when the harvest lot is created. Every later split, merge or packaging step has to conserve mass. An off-chain indexer runs anomaly rules and flags irregularities to human auditors, who can revoke a certificate on-chain. Shoppers scan a QR code to see a lot's live status.",
+  steps:["Harvest lot created, certificate capacity spent once","Splits, merges and packaging conserve mass","Indexer and 5 anomaly rules flag irregularities","Auditor revokes on-chain if needed","Shopper scans QR: valid, expired or revoked"],
+  results:["144 of 144 tests passing","Contracts deployed to Sepolia and managed through a Safe multisig","Top 10 at MUJ HackX 4.0, Manipal University Jaipur"]},
+ {id:"haptic", name:"HapticGuide", tilt:"tilt-a", shot:"photos/siya-qualcomm-3.jpg", shotAlt:"The HapticGuide wristband prototype on a wrist next to a laptop", shotPos:"center 70%",
+  ctx:"Top 8 of ~60 teams, Qualcomm Snapdragon Multiverse Hackathon",
+  one:"A wristband that tells visually impaired users where obstacles are, through vibration.",
+  ro:[["Top 8","of ~60 teams",0],["24 h","from idea to pitch",0],["1st","hardware project",0]],
+  part:"My part: Arduino firmware, Bluetooth Low Energy link and the hardware.",
+  stack:["YOLOv8","Android","Arduino UNO Q","BLE","Python"],
+  links:[["Hackathon post","https://www.linkedin.com/feed/update/urn:li:activity:7488512725762072577/"]],
+  problem:"People with visual impairments need to know where obstacles are without watching a screen or wearing headphones.",
+  built:"A phone runs YOLOv8 on-device to detect objects. A hazard decision engine decides which objects are actually in the user's path, and the phone sends directional commands over Bluetooth Low Energy to an Arduino UNO Q wristband, which drives two vibration motors.",
+  steps:["Phone camera","YOLOv8 detects objects on-device","Hazard engine picks real obstacles","Direction sent over BLE","Arduino UNO Q drives two vibration motors"],
+  results:["Top 8 of nearly 60 teams at the Qualcomm Snapdragon Multiverse Hackathon","Pitched on stage to Qualcomm engineers","Built in 24 hours, as the team's first hardware project"],
+  lesson:"Detecting objects wasn't the hard part. Deciding which objects were real hazards in the user's path, instead of buzzing for everything the camera saw, was.",
+  team:"Built with Jiya Kaushik, who led the AI model, and Akshita Saxena, who integrated the Android app and vision pipeline. I wrote the Arduino firmware and BLE communication and built the hardware."},
+ {id:"setu", name:"Setu", tilt:"tilt-b",
+  ctx:"Career Continuity Engine, CodeBuild 1.0",
+  one:"Turns an informal worker's WhatsApp work log into a skill credential mapped to India's National Occupational Standards.",
+  ro:[["3","languages: Hindi, Hinglish, English",0],["NOS","codes behind every skill",0],["Live","demo on Render",0]],
+  part:"Team of three, with Akshita Saxena and Jiya Kaushik.",
+  stack:["Node.js","Express","Gemini API","Twilio WhatsApp","SQLite","Render"],
+  links:[["Live demo","https://career-continuity-engine.onrender.com/dashboard"],["Code","https://github.com/siyab8160-max/Career-Continuity-Engine"]],
+  problem:"When money trouble pushes students and workers into the informal economy, years of real work leave no trace. To an HR department, two years running a supplier's inventory reads as an unexplained gap.",
+  built:"A WhatsApp bot. Workers log hours and tasks by text or voice note, in Hindi, Hinglish or English, and get their expected pay and overtime back. Behind the scenes, Setu matches what they describe to National Occupational Standards from a Logistics Sector Skill Council qualification pack, and asks targeted follow-up questions to verify claims.",
+  steps:["Worker logs a shift on WhatsApp","Bot works out pay and flags overtime","Tasks matched to NOS performance criteria","Follow-up question checks the claim","Credential builds on the dashboard"],
+  results:["Live demo deployed on Render","Every skill traces to a specific NOS performance-criteria code, not a made-up score"]}
+];
+const M = [
+ ["Claim Denial Copilot","Reads an insurance claim denial, finds the policy clauses that matter and drafts the appeal letter. I was lead full-stack and AI developer.",["Next.js","TypeScript","Gemini","Zod"],[["Code","https://github.com/siyab8160-max/Claim-Denial-Copilot-Project"]]],
+ ["SurakshaOS","Disaster drills for schools, with graph-based evacuation routes that reroute when an exit is blocked, and after-action reports.",["Next.js","React","TypeScript"],[["Live","https://surakshaos.vercel.app/"],["Code","https://github.com/siyab8160-max/SurakshaOS"]]],
+ ["History catalogue RAG bot","Answers questions about a 91-page publisher catalogue with page citations, and replies \"Not found\" instead of guessing.",["Python","LangChain","ChromaDB","Gemini"],[["Code","https://github.com/siyab8160-max/Orient-BlackSwan-History-Bot"]]],
+ ["Momenta","A visual memory journal where each memory becomes a glowing orb in a 60fps canvas universe, colored by emotion.",["React","TypeScript","Canvas","Web Audio"],[["Code","https://github.com/siyab8160-max/Momenta"]]],
+ ["Gym Management System","Memberships, trainers, workout plans and attendance, with role-based access for admins, trainers and members.",["Node.js","Express","MongoDB","EJS"],[["Code","https://github.com/siyab8160-max/Gym-Management-System"]]],
+ ["PDF RAG chatbot","A modular PDF question-answering pipeline, measured with Hit@1, Hit@3 and Hit@5 on hand-labelled questions.",["Python","ChromaDB","Gemini"],[["Code","https://github.com/siyab8160-max/Basic_Rag"]]]
+];
+const PR = [
+ ["photos/siya-qualcomm-5.jpg","Pitching HapticGuide on stage at the Qualcomm Snapdragon Multiverse Hackathon","center 28%"],
+ ["photos/siya-icpc-2.jpg","Team Three Pointers after qualifying for the ICPC Amritapuri Regionals","center 40%"],
+ ["photos/siya-qualcomm-1.jpg","With Jiya and Akshita at the Snapdragon Multiverse Hackathon","center 55%"],
+ ["photos/siya-icpc-1.jpg","The ICPC Regionalist 2026 plaque and medals from our college","center 45%"]
+];
+const W = [
+ ["ICPC","Amritapuri Regionals, 2026","Qualified with team Three Pointers through the ICPC India online preliminary."],
+ ["Top 8","Qualcomm Snapdragon Multiverse","HapticGuide, out of nearly 60 teams."],
+ ["Top 10","MUJ HackX 4.0","UNVEIL, at Manipal University Jaipur."],
+ ["Finalist","Agentic AI Hackathon, NSUT","Material Oracle. Presented to the judges."],
+ ["10.00","Mirai SGPA, semesters 1 and 2","Mirai School of Technology. AKTU SGPA 9.23 and 8.91."]
+];
+const S = [
+ ["Languages","C++, Java, Python, JavaScript, C (basics)"],
+ ["Data structures and algorithms","Arrays, strings, linked lists, stacks, queues, recursion, backtracking, sliding window; time and space complexity analysis"],
+ ["Core concepts","Object-oriented programming, analytical and logical reasoning, problem solving, debugging, code optimization, testing"],
+ ["Backend APIs","Node.js, Express.js, REST API design, CRUD operations, MVC architecture, API testing with Postman"],
+ ["Databases","MongoDB, Mongoose ODM"],
+ ["Tools and version control","Git and GitHub, Postman"],
+ ["Frontend","HTML5, CSS3, JavaScript, HTML5 Canvas"]
+];
+const $ = s => document.querySelector(s);
+const img = (src,alt,pos,label) => `<img src="${src}" alt="${alt}" loading="lazy" style="object-position:${pos||"center"}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Photo coming: ${label||alt}'}))">`;
+const links = l => l.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("");
+$("#fgrid").innerHTML = P.map(p=>`<article class="sheet spec ${p.tilt}" id="p-${p.id}">
+ ${p.shot?`<div class="shot">${img(p.shot,p.shotAlt,p.shotPos)}</div>`:""}
+ <p class="ctx">${p.ctx}</p><h3>${p.name}</h3><p class="one">${p.one}</p>
+ <div class="ro">${p.ro.map(([v,l,ok])=>`<div><b${ok?' class="ok"':""}>${v}</b><span>${l}</span></div>`).join("")}</div>
+ ${p.part?`<p class="part">${p.part}</p>`:""}
+ <ul class="tags">${p.stack.map(s=>`<li>${s}</li>`).join("")}</ul>
+ <div class="foot">${links(p.links.slice(0,2))}<button class="read" data-open="${p.id}">Read the case study</button></div>
+</article>`).join("");
+$("#mgrid").innerHTML = M.map(([n,d,st,l],i)=>`<article class="sheet mini ${["tilt-b","tilt-c","tilt-a"][i%3]}"><h3>${n}</h3><p>${d}</p><ul class="tags">${st.map(s=>`<li>${s}</li>`).join("")}</ul><div class="lk">${links(l)}</div></article>`).join("");
+$("#prints").innerHTML = PR.map(([s,c,pos])=>`<figure class="print" style="margin:0"><div class="fr">${img(s,c,pos,c)}</div><figcaption>${c}</figcaption></figure>`).join("");
+$("#wl").innerHTML = W.map(([b,t,d])=>`<li><b>${b}</b><div><strong>${t}</strong><span>${d}</span></div></li>`).join("");
+$("#sk").innerHTML = S.map(([k,v])=>`<li><strong>${k}</strong><span>${v}</span></li>`).join("");
+
+/* case-study drawer */
+const dr=$("#drawer"), sc=$("#scrim"); let back=null;
+function openCase(id){
+  const p=P.find(x=>x.id===id); if(!p) return;
+  $("#dIn").innerHTML = `<button class="x" id="dX" aria-label="Close case study">×</button>
+  <p class="ctx">${p.ctx}</p><h2 id="dTitle">${p.name}</h2><p>${p.one}</p>
+  ${p.shot?`<div class="shot">${img(p.shot,p.shotAlt,p.shotPos)}</div>`:""}
+  <h3>The problem</h3><p>${p.problem}</p>
+  <h3>What we built</h3><p>${p.built}</p>
+  <h3>How it works</h3><ol class="steps">${p.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+  ${p.lesson?`<p class="lesson">${p.lesson}</p>`:""}
+  <h3>Results</h3><ul>${p.results.map(r=>`<li>${r}</li>`).join("")}</ul>
+  ${p.team?`<h3>Team and my part</h3><p>${p.team}</p>`:p.part?`<h3>My part</h3><p>${p.part}</p>`:""}
+  <h3>Stack</h3><ul class="tags">${p.stack.map(s=>`<li>${s}</li>`).join("")}</ul>
+  <h3>Links</h3><div class="links">${links(p.links)}</div>`;
+  back=document.activeElement; dr.classList.add("on"); sc.classList.add("on"); dr.setAttribute("aria-hidden","false");
+  dr.scrollTop=0; $("#dX").focus(); $("#dX").onclick=closeCase;
+}
+function closeCase(){dr.classList.remove("on");sc.classList.remove("on");dr.setAttribute("aria-hidden","true");back&&back.focus&&back.focus()}
+sc.onclick=closeCase;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openCase(b.dataset.open)});
+
+/* canvas camera */
+const view=$("#view"), world=$("#world"), rx=$("#rx"), ry=$("#ry"), tip=$("#tip"), mini=$("#mini");
+const WW=4300, WH=2900, cls=[...document.querySelectorAll(".cl")];
+const cam={x:0,y:0,z:1};
+const isList=()=>document.body.classList.contains("list");
+cls.forEach(c=>{c.style.left=c.dataset.x+"px";c.style.top=c.dataset.y+"px";c.style.width=c.dataset.w+"px"});
+function vw(){return {w:view.clientWidth,h:view.clientHeight}}
+function apply(){
+  if(isList()) return;
+  world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.z})`;
+  const g1=20*cam.z,g2=100*cam.z;
+  view.style.backgroundImage=`linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)`;
+  view.style.backgroundSize=`${g2}px ${g2}px,${g2}px ${g2}px,${g1}px ${g1}px,${g1}px ${g1}px`;
+  view.style.backgroundPosition=`${cam.x}px ${cam.y}px`;
+  rulers(); miniDraw();
+}
+function rulers(){
+  const dpr=devicePixelRatio||1, ink=getComputedStyle(document.body).color;
+  for(const [cv,horiz] of [[rx,1],[ry,0]]){
+    const len=horiz?cv.clientWidth:cv.clientHeight; cv.width=(horiz?len:24)*dpr; cv.height=(horiz?24:len)*dpr;
+    const x=cv.getContext("2d"); x.scale(dpr,dpr); x.fillStyle=ink; x.strokeStyle=ink; x.globalAlpha=.75; x.font="500 11px IBM Plex Mono, monospace";
+    const step=[50,100,200,500,1000].find(s=>s*cam.z>=70)||1000, off=horiz?cam.x-24:cam.y, start=Math.floor((-off)/cam.z/step)*step;
+    for(let v=start; v*cam.z+off<len+step*cam.z; v+=step/5){
+      const p=v*cam.z+off, major=Math.round(v)%step===0; x.beginPath();
+      if(horiz){x.moveTo(p+.5,24);x.lineTo(p+.5,major?10:18)}else{x.moveTo(24,p+.5);x.lineTo(major?10:18,p+.5)}
+      x.stroke(); if(major){const t=String(Math.round(v/10)); if(horiz)x.fillText(t,p+3,10); else{x.save();x.translate(10,p-3);x.rotate(-Math.PI/2);x.fillText(t,0,0);x.restore()}}
+    }
+  }
+}
+function miniDraw(){
+  const s=190/WW, h=WH*s, {w,h:vh}=vw();
+  mini.setAttribute("viewBox",`0 0 190 ${h}`); mini.style.height=h+"px";
+  mini.innerHTML=cls.map(c=>`<rect x="${c.offsetLeft*s}" y="${c.offsetTop*s}" width="${c.offsetWidth*s}" height="${c.offsetHeight*s}" fill="rgba(221,233,248,.25)"/>`).join("")+
+   `<rect x="${-cam.x/cam.z*s}" y="${-cam.y/cam.z*s}" width="${w/cam.z*s}" height="${vh/cam.z*s}" fill="none" stroke="#FF6B2C" stroke-width="1.5"/>`;
+}
+const clampZ=z=>Math.min(1.4,Math.max(.3,z));
+function zoomAt(f,sx,sy){const nz=clampZ(cam.z*f);cam.x=sx-(sx-cam.x)*nz/cam.z;cam.y=sy-(sy-cam.y)*nz/cam.z;cam.z=nz;apply()}
+let anim=0;
+function fly(tx,ty,tz){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, {w,h}=vw();
+  const to={z:tz,x:w/2-tx*tz,y:h/2-ty*tz}, from={...cam}, t0=performance.now(); cancelAnimationFrame(anim);
+  if(reduce){Object.assign(cam,to);apply();return}
+  const tick=t=>{const k=Math.min(1,(t-t0)/520),e=1-(1-k)**3;cam.x=from.x+(to.x-from.x)*e;cam.y=from.y+(to.y-from.y)*e;cam.z=from.z+(to.z-from.z)*e;apply();if(k<1)anim=requestAnimationFrame(tick)};
+  anim=requestAnimationFrame(tick);
+}
+function flyTo(el,top){const z=Math.min(1,Math.max(.45,(vw().w-90)/el.offsetWidth));const cx=el.offsetLeft+el.offsetWidth/2;const cy=top?el.offsetTop+(vw().h/2-40)/z:el.offsetTop+el.offsetHeight/2;fly(cx,cy,z)}
+function goHome(){const hero=$("#top");flyTo(hero)}
+
+/* drag, wheel, keys */
+let down=null, moved=false;
+view.addEventListener("pointerdown",e=>{if(isList()||e.button!==0)return;down={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,id:e.pointerId};moved=false;cancelAnimationFrame(anim)});
+view.addEventListener("pointermove",e=>{
+  if(!isList()&&e.pointerType==="mouse"){const r=view.getBoundingClientRect();tip.style.display="block";tip.style.left=e.clientX+14+"px";tip.style.top=e.clientY+16+"px";tip.textContent=`${((e.clientX-r.left-cam.x)/cam.z/10).toFixed(1)} , ${((e.clientY-r.top-cam.y)/cam.z/10).toFixed(1)}`}
+  if(!down)return; const dx=e.clientX-down.x, dy=e.clientY-down.y;
+  if(!moved&&Math.hypot(dx,dy)>5){moved=true;view.classList.add("drag");try{view.setPointerCapture(down.id)}catch(_){}}
+  if(moved){cam.x=down.cx+dx;cam.y=down.cy+dy;apply()}
+});
+const up=()=>{down=null;view.classList.remove("drag")};
+view.addEventListener("pointerup",up);view.addEventListener("scroll",()=>{if(!isList()&&(view.scrollTop||view.scrollLeft)){view.scrollTop=0;view.scrollLeft=0}});view.addEventListener("pointercancel",up);
+view.addEventListener("pointerleave",()=>{tip.style.display="none"});
+view.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+view.addEventListener("wheel",e=>{if(isList())return;e.preventDefault();const r=view.getBoundingClientRect();
+  if(e.ctrlKey||e.metaKey)zoomAt(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top);else{cam.x-=e.deltaX;cam.y-=e.deltaY;apply()}},{passive:false});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&dr.classList.contains("on"))return closeCase();
+  if(isList()||dr.classList.contains("on")||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const s=80,{w,h}=vw();
+  if(e.key==="ArrowLeft")cam.x+=s;else if(e.key==="ArrowRight")cam.x-=s;else if(e.key==="ArrowUp")cam.y+=s;else if(e.key==="ArrowDown")cam.y-=s;
+  else if(e.key==="+"||e.key==="=")return zoomAt(1.2,w/2,h/2);else if(e.key==="-")return zoomAt(1/1.2,w/2,h/2);else if(e.key==="0")return goHome();else return;
+  e.preventDefault();apply();
+});
+view.addEventListener("focusin",e=>{if(isList())return;const el=e.target.closest(".sheet,.cl")||e.target;const r=el.getBoundingClientRect(),v=view.getBoundingClientRect();
+  if(r.left<v.left+30||r.right>v.right-30||r.top<v.top+30||r.bottom>v.bottom-30){const wx=(r.left-v.left-cam.x)/cam.z+r.width/cam.z/2,wy=(r.top-v.top-cam.y)/cam.z+r.height/cam.z/2;fly(wx,wy,cam.z)}
+  view.scrollTop=0;view.scrollLeft=0});
+$("#zIn").onclick=()=>{const {w,h}=vw();zoomAt(1.2,w/2,h/2)};
+$("#zOut").onclick=()=>{const {w,h}=vw();zoomAt(1/1.2,w/2,h/2)};
+$("#home").onclick=goHome;
+mini.addEventListener("click",e=>{const r=mini.getBoundingClientRect(),s=190/WW;fly((e.clientX-r.left)/r.width*190/s,(e.clientY-r.top)/r.height*(WH*s)/s,cam.z)});
+
+/* navigation + view mode */
+function go(id){const el=document.getElementById(id);if(!el)return;if(isList())el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});else flyTo(el,true)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
+$("#markLink").addEventListener("click",e=>{e.preventDefault();isList()?scrollTo({top:0}):goHome()});
+const narrow=matchMedia("(max-width: 899px)");
+function setMode(m,save){
+  const list=m==="list"||narrow.matches; document.body.classList.toggle("list",list);
+  $("#vCanvas").setAttribute("aria-pressed",String(!list));$("#vList").setAttribute("aria-pressed",String(list));
+  if(save)try{localStorage.setItem("sb-view",m)}catch(_){}
+  if(!list){view.style.backgroundImage="";requestAnimationFrame(()=>{goHomeNow()})}else{world.style.transform="";view.style.backgroundImage="none"}
+}
+function goHomeNow(){const hero=$("#top"),{w,h}=vw();cam.z=Math.min(1,Math.max(.45,Math.min((w-90)/hero.offsetWidth,(h-150)/hero.offsetHeight)));cam.x=w/2-(hero.offsetLeft+hero.offsetWidth/2)*cam.z;cam.y=(h-60)/2-(hero.offsetTop+hero.offsetHeight/2)*cam.z;apply()}
+$("#vCanvas").onclick=()=>setMode("canvas",1);$("#vList").onclick=()=>setMode("list",1);
+narrow.addEventListener("change",()=>setMode(saved()));
+addEventListener("resize",()=>{if(!isList())apply()});
+function saved(){try{return localStorage.getItem("sb-view")||"canvas"}catch(_){return "canvas"}}
+setMode(saved());
+document.fonts&&document.fonts.ready.then(()=>{if(!isList())goHomeNow()});
+}
+</script>
 </body>
 </html>

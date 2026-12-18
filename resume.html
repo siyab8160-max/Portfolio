@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siya Bhardwaj resume</title>
+<meta name="claude:search" content="A one-page resume for a computer science student, set as a clean printable sheet with a blueprint-blue header band. Lists projects, skills, competitive programming, hackathon results, education and a certification, with links to code and live demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--field:#1B4A84;--ink:#13233A;--mut:#4B5E79;--rule:#C9D6E6;--orange:#FF6B2C}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--field);color:var(--ink);font:15.5px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto;padding:16px}
+.top a{color:#DDE9F8;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.top .pdf{background:var(--orange);color:#1a0d05;padding:8px 16px;border-radius:8px;text-decoration:none}
+.sheet{max-width:900px;margin:0 auto 48px;background:#fff;padding:clamp(22px,5vw,56px);box-shadow:8px 9px 0 rgba(8,24,48,.38)}
+h1{font:800 clamp(44px,7vw,64px)/.9 "Big Shoulders Stencil Display","Arial Narrow",sans-serif;text-transform:uppercase;margin:0}
+.contact{margin:12px 0 0;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 16px}
+h2{font-size:15px;font-weight:700;margin:30px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;margin:16px 0 2px}
+h3 span{font-weight:400;color:var(--mut)}
+p,ul{margin:0}ul{padding-left:1.15em}li{margin:3px 0}
+.sum{margin-top:18px;font-size:16px}
+.sk{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:4px 14px}
+.sk dt{font-weight:600}.sk dd{margin:0;color:var(--mut)}
+.lk{font-size:14px;margin-top:2px}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}.sk dd{margin-bottom:6px}}
+@media print{body{background:#fff}.top{display:none}.sheet{box-shadow:none;margin:0;padding:0;max-width:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Resume">
+  <a href="index.html">Back to portfolio</a>
+  <a class="pdf" href="Siya_Bhardwaj_Resume.pdf" target="_blank" rel="noopener">Download PDF</a>
+</nav>
+<main class="sheet">
+  <h1>Siya Bhardwaj</h1>
+  <p class="contact"><span>Delhi NCR, India</span><a href="mailto:siyab8160@gmail.com">siyab8160@gmail.com</a><a href="https://www.linkedin.com/in/siya-bhardwaj-312726374" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/siyab8160-max" target="_blank" rel="noopener">GitHub</a><a href="https://leetcode.com/u/J3U7puwNUk/" target="_blank" rel="noopener">LeetCode</a><a href="https://codeforces.com/profile/siyab8160" target="_blank" rel="noopener">Codeforces</a><a href="https://www.codechef.com/users/clean_wolf_57" target="_blank" rel="noopener">CodeChef</a></p>
+  <p class="sum">B.Tech Computer Science (AI &amp; ML) student with strong fundamentals in C++, Java and Python, Data Structures &amp; Algorithms (200+ LeetCode problems) and object-oriented programming. Builds, tests and debugs backend REST APIs with Node.js, Express and MongoDB. ICPC Amritapuri Regionalist and national hackathon finalist (Qualcomm Multiverse Top 8, MUJ HackX 4.0 Top 10).</p>
+
+  <h2>Technical skills</h2>
+  <dl class="sk">
+    <dt>Languages</dt><dd>C++, Java, Python, JavaScript, C (basics)</dd>
+    <dt>DSA</dt><dd>Arrays, strings, linked lists, stacks, queues, recursion, backtracking, sliding window; time and space complexity analysis</dd>
+    <dt>Backend</dt><dd>Node.js, Express.js, REST API design, CRUD, MVC architecture, API testing with Postman</dd>
+    <dt>Databases</dt><dd>MongoDB, Mongoose ODM</dd>
+    <dt>Frontend</dt><dd>HTML5, CSS3, JavaScript, HTML5 Canvas</dd>
+    <dt>Tools</dt><dd>Git and GitHub, Postman</dd>
+    <dt>Core concepts</dt><dd>OOP, problem solving, debugging, code optimization, testing</dd>
+  </dl>
+
+  <h2>Projects</h2>
+  <h3>SCREENX: Component Screening &amp; Prognostics Workstation <span>SIH 2026 team project, ISRO problem 26170 · Python, NumPy, Pandas, REST APIs, Docker</span></h3>
+  <ul>
+    <li>Built a Python backend with 11 REST endpoints (standard-library http.server, no framework) that screens burn-in telemetry with six anomaly detectors and forecasts 168-hour degradation.</li>
+    <li>Verification suite of 439 automated tests covering the detectors, API and model; containerized with Docker and Docker Compose and deployed on Render.</li>
+    <li>Forecast model beats a linear baseline by about 80% on 500 unseen components; includes a Certificate of Conformance and SHA-256 audit trail.</li>
+  </ul>
+  <p class="lk"><a href="https://github.com/siyab8160-max/SCREENX" target="_blank" rel="noopener">Code</a> · <a href="https://screenx-stmu.onrender.com/" target="_blank" rel="noopener">Live demo</a></p>
+
+  <h3>Student Management System <span>Node.js, Express.js, MongoDB, Mongoose</span></h3>
+  <ul>
+    <li>Backend application with full CRUD operations for student records through REST APIs.</li>
+    <li>Modular MVC structure (routes, controllers, models); Mongoose schemas; every endpoint tested and debugged with Postman.</li>
+  </ul>
+  <p class="lk"><a href="https://github.com/siyab8160-max/Student_Management_System" target="_blank" rel="noopener">Code</a></p>
+
+  <h3>Material Oracle <span>Python, multi-agent systems, LLM architecture</span></h3>
+  <ul>
+    <li>AI-assisted decision-support system that converts engineering specifications into defensible research paths.</li>
+    <li>Iterative Proposer–Skeptic loop to generate, validate and stress-test candidates, with an evidence ledger and validation layer to reduce hallucinations.</li>
+    <li>Finalist and presenter at the Agentic AI Hackathon (NSUT).</li>
+  </ul>
+  <p class="lk"><a href="https://github.com/siyab8160-max/Material-Oracle" target="_blank" rel="noopener">Code</a></p>
+
+  <h3>HapticGuide (team project) <span>Python, YOLOv8, Arduino UNO, BLE</span></h3>
+  <ul>
+    <li>Wearable navigation aid for visually impaired users using YOLOv8 obstacle detection on live camera feeds.</li>
+    <li>Decision engine sends directional signals over Bluetooth Low Energy to an Arduino driving dual wrist-mounted vibration motors.</li>
+    <li>Top 8 at the Qualcomm Multiverse Hackathon.</li>
+  </ul>
+  <p class="lk"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7488512725762072577/" target="_blank" rel="noopener">Demo and update</a></p>
+
+  <h3>Anti-Scam FinTech Platform <span>Team project, in progress</span></h3>
+  <ul><li>AI-assisted platform for secure UPI transactions, with planned fraud detection, voice-based transaction verification and a financial-literacy assistant.</li></ul>
+
+  <h2>Competitive programming</h2>
+  <ul>
+    <li>200+ LeetCode problems across arrays, strings, linked lists, stacks, queues, sliding window, recursion and backtracking.</li>
+    <li>Selected for ICPC Amritapuri Regionals; regular timed contests on LeetCode, Codeforces and CodeChef.</li>
+  </ul>
+
+  <h2>Achievements and hackathons</h2>
+  <ul>
+    <li>Selected for ICPC Amritapuri Regionals, the regional round of the ACM ICPC.</li>
+    <li>Top 8 Finalist, Qualcomm Multiverse Hackathon: HapticGuide, an assistive obstacle-detection wearable.</li>
+    <li>Top 10 Finalist, MUJ HackX 4.0 (Manipal University Jaipur): UNVEIL, a decentralized blockchain project.</li>
+    <li>Finalist and Presenter, Agentic AI Hackathon (NSUT): Material Oracle, a multi-agent scientific decision-support system.</li>
+    <li>Academic excellence: 10.00 SGPA in semesters 1 and 2 at Mirai School of Technology.</li>
+  </ul>
+
+  <h2>Education</h2>
+  <h3>Mirai School of Technology (AKTU) <span>B.Tech, Artificial Intelligence &amp; Machine Learning, 2025–2029</span></h3>
+  <p>Mirai SGPA 10.00 (semester 1), 10.00 (semester 2). AKTU SGPA 9.23 (semester 1), 8.91 (semester 2). Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming.</p>
+  <h3>St. Paul's Academy</h3>
+  <p>ISC (Class XII) 95.75%. ICSE (Class X) 97.40%.</p>
+
+  <h2>Certifications</h2>
+  <p>MongoDB CRUD Operations, issued by MongoDB. <a href="https://learn.mongodb.com/c/Iz0WRMVcQtyw_FQOCTqqPA" target="_blank" rel="noopener">Verify certificate</a></p>
+</main>
+</body>
+</html>
