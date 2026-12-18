@@ -70,11 +70,14 @@ h1,h2,h3,p{margin:0}
 body.list #view{position:static;inset:auto;overflow:visible;touch-action:auto;cursor:auto;background:none;padding-top:56px}
 body.list #world{position:static;width:auto;height:auto;transform:none!important;display:flex;flex-direction:column;align-items:center;gap:clamp(56px,7vw,96px);padding:40px 16px 96px}
 body.list .cl{position:static;width:min(100%,1180px)!important}
-body.list .rul,body.list #rc,body.list .dock,body.list #mini,body.list #tip{display:none!important}
+#xh{position:fixed;inset:0;pointer-events:none;z-index:15;display:none}
+#xh i{position:fixed;background:var(--orange);opacity:.5}
+#xh .v{top:80px;bottom:0;width:1px;left:0}#xh .h{left:24px;right:0;height:1px;top:0}
+body.list .rul,body.list #rc,body.list .dock,body.list #mini,body.list #tip,body.list #xh{display:none!important}
 @media(max-width:1100px){#mini{display:none}}
 </style>
 <div id="rc"></div><canvas id="rx" class="rul" aria-hidden="true"></canvas><canvas id="ry" class="rul" aria-hidden="true"></canvas>
-<div id="tip" aria-hidden="true"></div>
+<div id="tip" aria-hidden="true"></div><div id="xh" aria-hidden="true"><i class="v"></i><i class="h"></i></div>
 
 <main id="view">
 <div id="world">
@@ -87,6 +90,11 @@ body.list .rul,body.list #rc,body.list .dock,body.list #mini,body.list #tip{disp
 .dim span{color:var(--line);font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:15px;white-space:nowrap}
 .dim i{position:absolute;top:50%;width:1.5px;height:18px;background:var(--orange);transform:translateY(-50%)}
 .dim i:first-child{left:0}.dim i:last-of-type{right:0}
+.dim::before{transform-origin:left center}.dim::after{transform-origin:right center}
+.dim.draw::before,.dim.draw::after{animation:dimdraw .65s cubic-bezier(.2,.7,.2,1) both}
+.dim.draw i{animation:dimtick .2s ease-out both}
+.dim.draw span{animation:dimlabel .3s ease-out .4s both}
+@keyframes dimdraw{from{transform:scaleX(0)}}@keyframes dimtick{from{transform:translateY(-50%) scaleY(0)}}@keyframes dimlabel{from{opacity:0}}
 .hero h1{font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.08;max-width:17ch}
 .proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
 .proof div{padding:14px 14px 14px 0}.proof div+div{padding-left:14px;border-left:1px solid var(--grid2)}
@@ -459,17 +467,20 @@ function apply(){
   view.style.backgroundPosition=`${cam.x}px ${cam.y}px`;
   rulers(); miniDraw();
 }
+let cur=null; const xh=$("#xh"), xv=xh.querySelector(".v"), xhh=xh.querySelector(".h");
+function drawDims(el){el.querySelectorAll(".dim").forEach(d=>{d.classList.remove("draw");void d.offsetWidth;d.classList.add("draw")})}
 function rulers(){
   const dpr=devicePixelRatio||1, ink=getComputedStyle(document.body).color;
   for(const [cv,horiz] of [[rx,1],[ry,0]]){
     const len=horiz?cv.clientWidth:cv.clientHeight; cv.width=(horiz?len:24)*dpr; cv.height=(horiz?24:len)*dpr;
     const x=cv.getContext("2d"); x.scale(dpr,dpr); x.fillStyle=ink; x.strokeStyle=ink; x.globalAlpha=.75; x.font="500 11px IBM Plex Mono, monospace";
-    const step=[50,100,200,500,1000].find(s=>s*cam.z>=70)||1000, off=horiz?cam.x-24:cam.y, start=Math.floor((-off)/cam.z/step)*step;
+    const step=[50,100,200,500,1000].find(s=>s*cam.z>=70)||1000, off=horiz?cam.x-24:cam.y-24, start=Math.floor((-off)/cam.z/step)*step;
     for(let v=start; v*cam.z+off<len+step*cam.z; v+=step/5){
       const p=v*cam.z+off, major=Math.round(v)%step===0; x.beginPath();
       if(horiz){x.moveTo(p+.5,24);x.lineTo(p+.5,major?10:18)}else{x.moveTo(24,p+.5);x.lineTo(major?10:18,p+.5)}
       x.stroke(); if(major){const t=String(Math.round(v/10)); if(horiz)x.fillText(t,p+3,10); else{x.save();x.translate(10,p-3);x.rotate(-Math.PI/2);x.fillText(t,0,0);x.restore()}}
     }
+    if(cur){x.globalAlpha=1;x.fillStyle="#FF6B2C";if(horiz){const p=cur.x-24;x.fillRect(p-1,0,2,24);x.beginPath();x.moveTo(p-5,0);x.lineTo(p+5,0);x.lineTo(p,6);x.fill()}else{const p=cur.y-80;x.fillRect(0,p-1,24,2);x.beginPath();x.moveTo(0,p-5);x.lineTo(0,p+5);x.lineTo(6,p);x.fill()}}
   }
 }
 function miniDraw(){
@@ -488,21 +499,21 @@ function fly(tx,ty,tz){
   const tick=t=>{const k=Math.min(1,(t-t0)/520),e=1-(1-k)**3;cam.x=from.x+(to.x-from.x)*e;cam.y=from.y+(to.y-from.y)*e;cam.z=from.z+(to.z-from.z)*e;apply();if(k<1)anim=requestAnimationFrame(tick)};
   anim=requestAnimationFrame(tick);
 }
-function flyTo(el,top){const z=Math.min(1,Math.max(.45,(vw().w-90)/el.offsetWidth));const cx=el.offsetLeft+el.offsetWidth/2;const cy=top?el.offsetTop+(vw().h/2-40)/z:el.offsetTop+el.offsetHeight/2;fly(cx,cy,z)}
+function flyTo(el,top){const z=Math.min(1,Math.max(.45,(vw().w-90)/el.offsetWidth));const cx=el.offsetLeft+el.offsetWidth/2;const cy=top?el.offsetTop+(vw().h/2-40)/z:el.offsetTop+el.offsetHeight/2;fly(cx,cy,z);setTimeout(()=>drawDims(el),matchMedia("(prefers-reduced-motion: reduce)").matches?0:380)}
 function goHome(){const hero=$("#top");flyTo(hero)}
 
 /* drag, wheel, keys */
 let down=null, moved=false;
 view.addEventListener("pointerdown",e=>{if(isList()||e.button!==0)return;down={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,id:e.pointerId};moved=false;cancelAnimationFrame(anim)});
 view.addEventListener("pointermove",e=>{
-  if(!isList()&&e.pointerType==="mouse"){const r=view.getBoundingClientRect();tip.style.display="block";tip.style.left=e.clientX+14+"px";tip.style.top=e.clientY+16+"px";tip.textContent=`${((e.clientX-r.left-cam.x)/cam.z/10).toFixed(1)} , ${((e.clientY-r.top-cam.y)/cam.z/10).toFixed(1)}`}
+  if(!isList()&&e.pointerType==="mouse"){cur={x:e.clientX,y:e.clientY};xh.style.display="block";xv.style.transform=`translateX(${e.clientX}px)`;xhh.style.transform=`translateY(${e.clientY}px)`;if(!moved)rulers();const r=view.getBoundingClientRect();tip.style.display="block";tip.style.left=e.clientX+14+"px";tip.style.top=e.clientY+16+"px";tip.textContent=`${((e.clientX-r.left-cam.x)/cam.z/10).toFixed(1)} , ${((e.clientY-r.top-cam.y)/cam.z/10).toFixed(1)}`}
   if(!down)return; const dx=e.clientX-down.x, dy=e.clientY-down.y;
   if(!moved&&Math.hypot(dx,dy)>5){moved=true;view.classList.add("drag");try{view.setPointerCapture(down.id)}catch(_){}}
   if(moved){cam.x=down.cx+dx;cam.y=down.cy+dy;apply()}
 });
 const up=()=>{down=null;view.classList.remove("drag")};
 view.addEventListener("pointerup",up);view.addEventListener("scroll",()=>{if(!isList()&&(view.scrollTop||view.scrollLeft)){view.scrollTop=0;view.scrollLeft=0}});view.addEventListener("pointercancel",up);
-view.addEventListener("pointerleave",()=>{tip.style.display="none"});
+view.addEventListener("pointerleave",()=>{tip.style.display="none";xh.style.display="none";cur=null;if(!isList())rulers()});
 view.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 view.addEventListener("wheel",e=>{if(isList())return;e.preventDefault();const r=view.getBoundingClientRect();
   if(e.ctrlKey||e.metaKey)zoomAt(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top);else{cam.x-=e.deltaX;cam.y-=e.deltaY;apply()}},{passive:false});
@@ -523,7 +534,7 @@ $("#home").onclick=goHome;
 mini.addEventListener("click",e=>{const r=mini.getBoundingClientRect(),s=190/WW;fly((e.clientX-r.left)/r.width*190/s,(e.clientY-r.top)/r.height*(WH*s)/s,cam.z)});
 
 /* navigation + view mode */
-function go(id){const el=document.getElementById(id);if(!el)return;if(isList())el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});else flyTo(el,true)}
+function go(id){const el=document.getElementById(id);if(!el)return;if(isList()){setTimeout(()=>drawDims(el),300);}if(isList())el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});else flyTo(el,true)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
 $("#markLink").addEventListener("click",e=>{e.preventDefault();isList()?scrollTo({top:0}):goHome()});
 const narrow=matchMedia("(max-width: 899px)");
@@ -539,7 +550,7 @@ narrow.addEventListener("change",()=>setMode(saved()));
 addEventListener("resize",()=>{if(!isList())apply()});
 function saved(){try{return localStorage.getItem("sb-view")||"canvas"}catch(_){return "canvas"}}
 setMode(saved());
-document.fonts&&document.fonts.ready.then(()=>{if(!isList())goHomeNow()});
+document.fonts&&document.fonts.ready.then(()=>{if(!isList())goHomeNow();drawDims($("#top"))});
 }
 </script>
 </body>
